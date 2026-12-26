@@ -1,0 +1,147 @@
+[
+  {
+    "Name": "Bedroom_Heritage",
+    "Category": "Bedroom",
+    "VariantId": "Heritage_A",
+    "RoomDimensionsCm": { "X": 520, "Y": 460, "Z": 320 },
+    "StreamingCullDistanceCm": 7500,
+    "FurnitureItems": [
+      { "AssetKey": "Charpoy_Bed", "LocalLocation": { "X": -120, "Y": -80, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WoodenAlmirah", "LocalLocation": { "X": 190, "Y": -140, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 180, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "CeilingFan", "LocalLocation": { "X": 0, "Y": 0, "Z": 295 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WindowCurtain", "LocalLocation": { "X": -250, "Y": 40, "Z": 140 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "SideLamp", "LocalLocation": { "X": -190, "Y": -170, "Z": 55 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "LivingRoom_Urban",
+    "Category": "LivingRoom",
+    "VariantId": "Urban_A",
+    "RoomDimensionsCm": { "X": 680, "Y": 540, "Z": 330 },
+    "StreamingCullDistanceCm": 8500,
+    "FurnitureItems": [
+      { "AssetKey": "Sofa_3Seat", "LocalLocation": { "X": -140, "Y": -110, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "CoffeeTable_Teak", "LocalLocation": { "X": -140, "Y": 20, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "Chair_Cane", "LocalLocation": { "X": 90, "Y": 40, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": -120, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "CeilingFan", "LocalLocation": { "X": 0, "Y": 0, "Z": 305 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WallArt_Frame", "LocalLocation": { "X": -140, "Y": -260, "Z": 165 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "Kitchen_Modern",
+    "Category": "Kitchen",
+    "VariantId": "Modern_A",
+    "RoomDimensionsCm": { "X": 460, "Y": 420, "Z": 310 },
+    "StreamingCullDistanceCm": 7000,
+    "FurnitureItems": [
+      { "AssetKey": "GraniteCounter", "LocalLocation": { "X": 0, "Y": -175, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "Refrigerator", "LocalLocation": { "X": 180, "Y": -145, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 180, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "SpiceCabinet", "LocalLocation": { "X": -40, "Y": -190, "Z": 160 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "GasStove", "LocalLocation": { "X": -60, "Y": -175, "Z": 88 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "Bathroom_Standard",
+    "Category": "Bathroom",
+    "VariantId": "Standard_A",
+    "RoomDimensionsCm": { "X": 300, "Y": 280, "Z": 300 },
+    "StreamingCullDistanceCm": 6000,
+    "FurnitureItems": [
+      { "AssetKey": "WashBasin", "LocalLocation": { "X": -90, "Y": -110, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WallMirror", "LocalLocation": { "X": -90, "Y": -132, "Z": 145 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "ShowerFixture", "LocalLocation": { "X": 100, "Y": 80, "Z": 185 }, "LocalRotation": { "Pitch": 0, "Yaw": -90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WaterBucket", "LocalLocation": { "X": 90, "Y": 60, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "Shop_Bazaar",
+    "Category": "Shop",
+    "VariantId": "Bazaar_A",
+    "RoomDimensionsCm": { "X": 540, "Y": 620, "Z": 360 },
+    "StreamingCullDistanceCm": 9000,
+    "FurnitureItems": [
+      { "AssetKey": "ShopCounter", "LocalLocation": { "X": 0, "Y": 140, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.2, "Y": 1, "Z": 1 } },
+      { "AssetKey": "GoodsShelf", "LocalLocation": { "X": -210, "Y": -80, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "GoodsShelf", "LocalLocation": { "X": 210, "Y": -80, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": -90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "HangingLamp", "LocalLocation": { "X": 0, "Y": 0, "Z": 280 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "Restaurant_Dhaba",
+    "Category": "Restaurant",
+    "VariantId": "Dhaba_A",
+    "RoomDimensionsCm": { "X": 900, "Y": 720, "Z": 380 },
+    "StreamingCullDistanceCm": 10000,
+    "FurnitureItems": [
+      { "AssetKey": "ServiceCounter", "LocalLocation": { "X": -260, "Y": -220, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.5, "Y": 1, "Z": 1 } },
+      { "AssetKey": "DiningTable", "LocalLocation": { "X": 120, "Y": -80, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "DiningTable", "LocalLocation": { "X": 120, "Y": 160, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "Chair_Cane", "LocalLocation": { "X": 40, "Y": -80, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "CeilingFan", "LocalLocation": { "X": 120, "Y": 40, "Z": 345 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "Office_Tech",
+    "Category": "Office",
+    "VariantId": "MetroOffice_A",
+    "RoomDimensionsCm": { "X": 1100, "Y": 800, "Z": 360 },
+    "StreamingCullDistanceCm": 10000,
+    "FurnitureItems": [
+      { "AssetKey": "OfficeDesk", "LocalLocation": { "X": -260, "Y": -120, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "OfficeDesk", "LocalLocation": { "X": 80, "Y": -120, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "OfficeChair", "LocalLocation": { "X": -260, "Y": -30, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 180, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "FileCabinet", "LocalLocation": { "X": 460, "Y": -260, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": -90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "Warehouse_Depot",
+    "Category": "Warehouse",
+    "VariantId": "Depot_A",
+    "RoomDimensionsCm": { "X": 1800, "Y": 1200, "Z": 760 },
+    "StreamingCullDistanceCm": 14000,
+    "FurnitureItems": [
+      { "AssetKey": "SteelRack", "LocalLocation": { "X": -580, "Y": -320, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.2, "Y": 1.2, "Z": 1.2 } },
+      { "AssetKey": "SteelRack", "LocalLocation": { "X": 580, "Y": -320, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.2, "Y": 1.2, "Z": 1.2 } },
+      { "AssetKey": "WoodenPalletCrate", "LocalLocation": { "X": 0, "Y": 120, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 22, "Roll": 0 }, "Scale": { "X": 1.4, "Y": 1.4, "Z": 1.4 } }
+    ]
+  },
+  {
+    "Name": "Railway_WaitingHall",
+    "Category": "RailwayInterior",
+    "VariantId": "Junction_A",
+    "RoomDimensionsCm": { "X": 1600, "Y": 900, "Z": 580 },
+    "StreamingCullDistanceCm": 12000,
+    "FurnitureItems": [
+      { "AssetKey": "PlatformBench", "LocalLocation": { "X": -360, "Y": 0, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.4, "Y": 1, "Z": 1 } },
+      { "AssetKey": "PlatformBench", "LocalLocation": { "X": 360, "Y": 0, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.4, "Y": 1, "Z": 1 } },
+      { "AssetKey": "TicketCounter", "LocalLocation": { "X": 0, "Y": -320, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.6, "Y": 1, "Z": 1 } },
+      { "AssetKey": "DepartureBoard", "LocalLocation": { "X": 0, "Y": -390, "Z": 340 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1.3, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "Apartment_Suite",
+    "Category": "Apartment",
+    "VariantId": "ModernApt_A",
+    "RoomDimensionsCm": { "X": 820, "Y": 640, "Z": 320 },
+    "StreamingCullDistanceCm": 8500,
+    "FurnitureItems": [
+      { "AssetKey": "Sofa_3Seat", "LocalLocation": { "X": -220, "Y": -60, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "Charpoy_Bed", "LocalLocation": { "X": 240, "Y": -140, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "Refrigerator", "LocalLocation": { "X": 330, "Y": 210, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": -90, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WindowCurtain", "LocalLocation": { "X": -390, "Y": 0, "Z": 140 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  },
+  {
+    "Name": "VillageHouse_Courtyard",
+    "Category": "VillageHouse",
+    "VariantId": "Gaon_A",
+    "RoomDimensionsCm": { "X": 620, "Y": 520, "Z": 320 },
+    "StreamingCullDistanceCm": 8000,
+    "FurnitureItems": [
+      { "AssetKey": "Charpoy_Bed", "LocalLocation": { "X": -150, "Y": -60, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "ClayPot_Matka", "LocalLocation": { "X": 210, "Y": 150, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WoodenStool", "LocalLocation": { "X": 90, "Y": 60, "Z": 0 }, "LocalRotation": { "Pitch": 0, "Yaw": 35, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } },
+      { "AssetKey": "WallArt_Frame", "LocalLocation": { "X": 0, "Y": -250, "Z": 160 }, "LocalRotation": { "Pitch": 0, "Yaw": 0, "Roll": 0 }, "Scale": { "X": 1, "Y": 1, "Z": 1 } }
+    ]
+  }
+]

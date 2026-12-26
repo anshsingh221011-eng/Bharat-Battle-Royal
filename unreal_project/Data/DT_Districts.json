@@ -1,0 +1,98 @@
+[
+  {
+    "Name": "TrainingArena",
+    "DistrictId": "TrainingArena",
+    "DisplayName": "Training Arena",
+    "Description": "Dedicated parkour, sprint, jump, slide, vault, and climb mastery facility with 6 checkpoints.",
+    "WorldCenter": { "X": 0, "Y": 0, "Z": 0 },
+    "RadiusCm": 12000,
+    "AccentColor": { "R": 1.0, "G": 0.48, "B": 0.09, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_TrainingCourtyard",
+    "ArchitectureKitTag": "Kit_TrainingSandstone",
+    "RequiredAssetTags": ["VaultBarrier", "ClimbWall", "SlideFrame", "CheckpointBeacon", "ConcretePad"]
+  },
+  {
+    "Name": "OldCity",
+    "DistrictId": "OldCity",
+    "DisplayName": "Old City (Kashi Lane)",
+    "Description": "Dense traditional lanes, carved sandstone facades, courtyards, jharokha balconies, shops, and rooftop routes.",
+    "WorldCenter": { "X": -62000, "Y": 18000, "Z": 0 },
+    "RadiusCm": 28000,
+    "AccentColor": { "R": 0.90, "G": 0.56, "B": 0.24, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_OldCityBazaar",
+    "ArchitectureKitTag": "Kit_OldCityHaveli",
+    "RequiredAssetTags": ["JharokhaBalcony", "CarvedArchway", "WoodenDoor", "PowerWire", "BazaarCanopy", "RooftopWaterTank"]
+  },
+  {
+    "Name": "RiverfrontGhats",
+    "DistrictId": "RiverfrontGhats",
+    "DisplayName": "Riverfront & Ghats",
+    "Description": "Stepped stone ghats descending into flowing river water, boats, bridges, shikhara temples, and golden-hour haze.",
+    "WorldCenter": { "X": -92000, "Y": 22000, "Z": -120 },
+    "RadiusCm": 30000,
+    "AccentColor": { "R": 0.0, "G": 0.82, "B": 0.70, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_RiverGhats",
+    "ArchitectureKitTag": "Kit_GhatSandstone",
+    "RequiredAssetTags": ["GhatStairs", "ShikharaTemple", "WoodenBoat", "RiverBridge", "OilDiyaLamp", "WaterBodyRiver"]
+  },
+  {
+    "Name": "ModernCity",
+    "DistrictId": "ModernCity",
+    "DisplayName": "Modern City",
+    "Description": "Multi-storey glass/concrete towers, apartments, shopping complexes, offices, parking decks, and rooftop access.",
+    "WorldCenter": { "X": 68000, "Y": 12000, "Z": 0 },
+    "RadiusCm": 34000,
+    "AccentColor": { "R": 0.0, "G": 0.72, "B": 0.88, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_ModernTraffic",
+    "ArchitectureKitTag": "Kit_MetroConcreteGlass",
+    "RequiredAssetTags": ["CurtainWallFacade", "Skybridge", "MetroViaduct", "ParkingRamp", "ACUnitExterior", "StreetLampModern"]
+  },
+  {
+    "Name": "Village",
+    "DistrictId": "Village",
+    "DisplayName": "Traditional Village (Gaon)",
+    "Description": "Mud and lime cottages, terracotta roofs, terraced farms, wells, water tanks, and banyan shade trees.",
+    "WorldCenter": { "X": -56000, "Y": -64000, "Z": 180 },
+    "RadiusCm": 28000,
+    "AccentColor": { "R": 0.85, "G": 0.52, "B": 0.27, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_RuralBirds",
+    "ArchitectureKitTag": "Kit_VillageTerracotta",
+    "RequiredAssetTags": ["MudCottageWall", "TerracottaRoof", "VillageWell", "BanyanTree", "CropFieldPatch", "Haystack"]
+  },
+  {
+    "Name": "RailwayDistrict",
+    "DistrictId": "RailwayDistrict",
+    "DisplayName": "Railway Junction",
+    "Description": "Red-brick station building, covered platforms, pedestrian footbridges, warehouses, and passenger coaches.",
+    "WorldCenter": { "X": 58000, "Y": -62000, "Z": 0 },
+    "RadiusCm": 30000,
+    "AccentColor": { "R": 0.88, "G": 0.30, "B": 0.26, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_RailwayStation",
+    "ArchitectureKitTag": "Kit_RailwayBrick",
+    "RequiredAssetTags": ["StationCanopy", "SteelTrackSpline", "PassengerCoach", "FootbridgeTruss", "PlatformBench"]
+  },
+  {
+    "Name": "IndustrialDistrict",
+    "DistrictId": "IndustrialDistrict",
+    "DisplayName": "Industrial Depot",
+    "Description": "Corrugated factories, storage silos, warehouses, service roads, cranes, and container yards.",
+    "WorldCenter": { "X": 4000, "Y": -78000, "Z": 0 },
+    "RadiusCm": 28000,
+    "AccentColor": { "R": 0.43, "G": 0.66, "B": 0.99, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_IndustrialHum",
+    "ArchitectureKitTag": "Kit_IndustrialSteel",
+    "RequiredAssetTags": ["WarehouseBay", "StorageSilo", "ShippingContainer", "TowerCrane", "PipeCluster"]
+  },
+  {
+    "Name": "ForestAndHills",
+    "DistrictId": "ForestAndHills",
+    "DisplayName": "Forest & Hills",
+    "Description": "Undulating natural terrain, winding trails, dense PCG vegetation, viewpoints, streams, and hilltop shrines.",
+    "WorldCenter": { "X": 2000, "Y": 86000, "Z": 1400 },
+    "RadiusCm": 36000,
+    "AccentColor": { "R": 0.18, "G": 0.84, "B": 0.45, "A": 1.0 },
+    "AmbientSoundCueName": "MS_Amb_ForestWind",
+    "ArchitectureKitTag": "Kit_NaturalHills",
+    "RequiredAssetTags": ["PineTreeCluster", "BoulderSet", "HillWatchtower", "WoodenBridge", "WildGrassFoliage"]
+  }
+]

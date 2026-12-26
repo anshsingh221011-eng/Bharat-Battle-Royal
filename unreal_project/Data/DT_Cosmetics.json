@@ -1,0 +1,65 @@
+[
+  {
+    "Name": "Outfit_BanarasStrider",
+    "CosmeticId": "BanarasStrider",
+    "DisplayName": "Banaras Strider",
+    "SlotType": "Outfit",
+    "PrimaryTint": { "R": 1.0, "G": 0.48, "B": 0.09, "A": 1.0 },
+    "AccentTint": { "R": 1.0, "G": 0.76, "B": 0.28, "A": 1.0 },
+    "MeshAssetPath": "/Game/Characters/Hero/SK_BharatHero_Banaras.SK_BharatHero_Banaras"
+  },
+  {
+    "Name": "Outfit_MetroRunner",
+    "CosmeticId": "MetroRunner",
+    "DisplayName": "Metro Cyber Runner",
+    "SlotType": "Outfit",
+    "PrimaryTint": { "R": 0.0, "G": 0.72, "B": 0.62, "A": 1.0 },
+    "AccentTint": { "R": 0.55, "G": 0.96, "B": 0.90, "A": 1.0 },
+    "MeshAssetPath": "/Game/Characters/Hero/SK_BharatHero_Metro.SK_BharatHero_Metro"
+  },
+  {
+    "Name": "Outfit_TharScout",
+    "CosmeticId": "TharScout",
+    "DisplayName": "Thar Expedition Scout",
+    "SlotType": "Outfit",
+    "PrimaryTint": { "R": 0.85, "G": 0.60, "B": 0.32, "A": 1.0 },
+    "AccentTint": { "R": 0.96, "G": 0.90, "B": 0.78, "A": 1.0 },
+    "MeshAssetPath": "/Game/Characters/Hero/SK_BharatHero_Thar.SK_BharatHero_Thar"
+  },
+  {
+    "Name": "Headgear_Visor",
+    "CosmeticId": "TacticalVisor",
+    "DisplayName": "Tactical Visor",
+    "SlotType": "Headgear",
+    "PrimaryTint": { "R": 0.12, "G": 0.18, "B": 0.28, "A": 1.0 },
+    "AccentTint": { "R": 1.0, "G": 0.48, "B": 0.09, "A": 1.0 },
+    "MeshAssetPath": "/Game/Characters/Headgear/SM_Visor.SM_Visor"
+  },
+  {
+    "Name": "Headgear_Pagri",
+    "CosmeticId": "HeritagePagri",
+    "DisplayName": "Heritage Pagri",
+    "SlotType": "Headgear",
+    "PrimaryTint": { "R": 0.96, "G": 0.42, "B": 0.12, "A": 1.0 },
+    "AccentTint": { "R": 1.0, "G": 0.78, "B": 0.30, "A": 1.0 },
+    "MeshAssetPath": "/Game/Characters/Headgear/SM_Pagri.SM_Pagri"
+  },
+  {
+    "Name": "Emote_Namaste",
+    "CosmeticId": "Namaste",
+    "DisplayName": "Namaste",
+    "SlotType": "Emote",
+    "PrimaryTint": { "R": 1.0, "G": 0.76, "B": 0.28, "A": 1.0 },
+    "AccentTint": { "R": 0.0, "G": 0.82, "B": 0.70, "A": 1.0 },
+    "MeshAssetPath": "/Game/Animations/Emotes/AM_Emote_Namaste.AM_Emote_Namaste"
+  },
+  {
+    "Name": "Emote_Victory",
+    "CosmeticId": "Victory",
+    "DisplayName": "Victory Salute",
+    "SlotType": "Emote",
+    "PrimaryTint": { "R": 0.0, "G": 0.82, "B": 0.70, "A": 1.0 },
+    "AccentTint": { "R": 1.0, "G": 0.48, "B": 0.09, "A": 1.0 },
+    "MeshAssetPath": "/Game/Animations/Emotes/AM_Emote_Victory.AM_Emote_Victory"
+  }
+]
