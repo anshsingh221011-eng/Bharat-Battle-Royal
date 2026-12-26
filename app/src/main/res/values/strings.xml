@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Bharat Battle Royale</string>
+    <string name="app_tagline">Explore • Train • Conquer</string>
+    <string name="cd_hero_banner">Bharat Battle Royale golden hour panorama</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_pause">Pause game</string>
+    <string name="cd_jump">Jump</string>
+    <string name="cd_crouch">Crouch or slide</string>
+    <string name="cd_sprint">Toggle sprint</string>
+    <string name="cd_vault">Vault or climb</string>
+    <string name="cd_emote">Open emote wheel</string>
+    <string name="cd_restart">Restart training course</string>
+    <string name="cd_map">Toggle district map</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_profile">Open player profile</string>
+    <string name="cd_friends">Open friends and party</string>
+    <string name="cd_customize">Open character customization</string>
+    <string name="cd_character_preview">Interactive 3D character preview</string>
+    <string name="cd_gameplay_viewport">Interactive 3D Bharat world viewport</string>
+    <string name="cd_joystick">Virtual movement joystick</string>
+    <string name="cd_district_card">District preview artwork</string>
+    <string name="offline_status_title">Offline Local Build</string>
+    <string name="offline_status_body">Live 50-player online servers are not connected in this local build. No simulated online players are shown.</string>
+    <string name="ue5_env_note">UE5 C++ source scaffold included in /unreal_project/. Compiled Android playable engine runs natively with OpenGL ES.</string>
+</resources>

@@ -1,0 +1,50 @@
+[
+  {
+    "Name": "SprintCourse",
+    "CourseId": "SprintCourse",
+    "CourseTitle": "Sprint Mastery Lane",
+    "TutorialHint": "Hold Sprint and maintain stamina through each straightaway gate.",
+    "ParTimeSeconds": 12.0,
+    "CheckpointCount": 3
+  },
+  {
+    "Name": "JumpCourse",
+    "CourseId": "JumpCourse",
+    "CourseTitle": "Precision Jump Pads",
+    "TutorialHint": "Time jumps at platform edges to chain elevated landings.",
+    "ParTimeSeconds": 16.0,
+    "CheckpointCount": 4
+  },
+  {
+    "Name": "SlideCourse",
+    "CourseId": "SlideCourse",
+    "CourseTitle": "Low Barrier Sliding",
+    "TutorialHint": "Sprint into Crouch/Slide to clear low beams without losing speed.",
+    "ParTimeSeconds": 14.0,
+    "CheckpointCount": 3
+  },
+  {
+    "Name": "VaultCourse",
+    "CourseId": "VaultCourse",
+    "CourseTitle": "Vault Hurdle Run",
+    "TutorialHint": "Approach waist-high barriers and tap Vault/Climb.",
+    "ParTimeSeconds": 15.0,
+    "CheckpointCount": 4
+  },
+  {
+    "Name": "ClimbCourse",
+    "CourseId": "ClimbCourse",
+    "CourseTitle": "Vertical Climb Tower",
+    "TutorialHint": "Scale wall ledges up to the observation rooftop.",
+    "ParTimeSeconds": 18.0,
+    "CheckpointCount": 3
+  },
+  {
+    "Name": "FullParkour",
+    "CourseId": "FullParkour",
+    "CourseTitle": "Bharat Parkour Challenge",
+    "TutorialHint": "Combine sprint, vault, slide, jump, and climb across all 6 checkpoints.",
+    "ParTimeSeconds": 32.0,
+    "CheckpointCount": 6
+  }
+]

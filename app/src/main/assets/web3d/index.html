@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bharat Battle Royale — BHARAT WEB3D PREVIEW v4.0</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #142238;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      touch-action: none;
+    }
+    #gl-canvas {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #v3-watermark {
+      position: fixed;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(8, 14, 26, 0.56);
+      border: 1px solid rgba(255, 194, 71, 0.35);
+      color: rgba(255, 226, 154, 0.92);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 20;
+    }
+    #diag-panel {
+      display: none;
+      position: fixed;
+      top: 56px;
+      right: 10px;
+      width: 248px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(8, 14, 26, 0.88);
+      border: 1px solid rgba(0, 209, 178, 0.55);
+      color: #f4f1ea;
+      font-size: 11px;
+      line-height: 1.45;
+      z-index: 40;
+      pointer-events: auto;
+    }
+    #diag-panel .dg-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 0;
+    }
+    #diag-panel .dg-k { color: #8da2be; }
+    #diag-panel .dg-v { color: #00d1b2; font-weight: 600; text-align: right; word-break: break-all; }
+    #webgl-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 14, 26, 0.96);
+      color: #f4f1ea;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 99;
+    }
+    #webgl-error h2 { margin: 0 0 8px; color: #ff7a18; }
+    #webgl-error p { margin: 0; max-width: 440px; color: #b7c2d4; line-height: 1.45; }
+
+    /* Standalone browser HUD (hidden automatically inside Android Compose WebView) */
+    #standalone-hud {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      color: #f4f1ea;
+      z-index: 10;
+    }
+    .sh-pill {
+      background: rgba(8, 14, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sh-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .sh-bar {
+      position: absolute;
+      bottom: 28px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .sh-btn {
+      background: rgba(8, 14, 26, 0.80);
+      color: #f4f1ea;
+      border: 1px solid rgba(0, 209, 178, 0.48);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sh-btn:hover { background: rgba(255, 122, 24, 0.88); color: #080e1a; }
+    .sh-badge { color: #ffc247; font-size: 11px; letter-spacing: 0.4px; }
+  </style>
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+
+  <!-- Diagnostic watermark label rendered directly inside active game canvas page -->
+  <div id="v3-watermark" onclick="window.BharatGame && window.BharatGame.toggleDiagnostics()">BHARAT WEB3D PREVIEW v4.0</div>
+
+  <!-- Developer Diagnostics Panel (toggle via label tap or F3) -->
+  <div id="diag-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <strong style="color:#ffc247;">DEV DIAGNOSTICS v4.0</strong>
+      <button class="sh-btn" style="padding:2px 6px; font-size:10px;" onclick="window.BharatGame && window.BharatGame.toggleDiagnostics(false)">X</button>
+    </div>
+    <div class="dg-row"><span class="dg-k">Renderer</span><span class="dg-v" id="dg-renderer">—</span></div>
+    <div class="dg-row"><span class="dg-k">WebGL</span><span class="dg-v" id="dg-webgl">—</span></div>
+    <div class="dg-row"><span class="dg-k">Scene</span><span class="dg-v" id="dg-scene">—</span></div>
+    <div class="dg-row"><span class="dg-k">Camera</span><span class="dg-v" id="dg-camera">—</span></div>
+    <div class="dg-row"><span class="dg-k">Objects</span><span class="dg-v" id="dg-objects">0</span></div>
+    <div class="dg-row"><span class="dg-k">Assets</span><span class="dg-v" id="dg-assets">0</span></div>
+    <div class="dg-row"><span class="dg-k">Loop</span><span class="dg-v" id="dg-loop">—</span></div>
+    <div class="dg-row"><span class="dg-k">Frame</span><span class="dg-v" id="dg-frametime">—</span></div>
+    <div class="dg-row"><span class="dg-k">Last Err</span><span class="dg-v" id="dg-error" style="color:#ff9c5a;">None</span></div>
+  </div>
+
+  <div id="webgl-error">
+    <h2>3D WebGL Preview Unavailable</h2>
+    <p id="webgl-error-msg">Unable to initialize WebGL context.</p>
+  </div>
+
+  <!-- Standalone desktop/mobile controls (only shown when opened outside Android Compose) -->
+  <div id="standalone-hud">
+    <div class="sh-top">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div class="sh-pill" id="sh-district">Banaras Riverfront</div>
+        <div class="sh-pill" id="sh-cp">Free Explore</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <div class="sh-pill sh-badge">Temporary Procedural Rig</div>
+        <div class="sh-pill" id="sh-fps">0 FPS</div>
+        <div class="sh-pill" id="sh-state">IDLE • 0 m/s</div>
+      </div>
+    </div>
+    <div class="sh-bar">
+      <div class="sh-pill" id="sh-tip">WASD Move • Shift Sprint • Space Jump • C Slide • E Vault • Drag Look • F3 Diag</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="sh-btn" onclick="BharatGame.setView('play','TRAINING','TRAINING')">Training</button>
+        <button class="sh-btn" onclick="BharatGame.teleport('BANARAS')">Banaras</button>
+        <button class="sh-btn" onclick="BharatGame.teleport('METRO')">Metro</button>
+        <button class="sh-btn" onclick="BharatGame.teleport('VILLAGE')">Village</button>
+        <button class="sh-btn" onclick="BharatGame.teleport('RAILWAY')">Railway</button>
+        <button class="sh-btn" onclick="BharatGame.teleport('INDUSTRIAL')">Depot</button>
+        <button class="sh-btn" onclick="BharatGame.teleport('FOREST')">Hills</button>
+        <button class="sh-btn" onclick="BharatGame.teleport('MARKET')">Bazaar</button>
+        <button class="sh-btn" onclick="BharatGame.setWeather('MONSOON')">Monsoon</button>
+        <button class="sh-btn" onclick="BharatGame.setWeather('CLEAR')">Clear</button>
+        <button class="sh-btn" onclick="BharatGame.setQuality('HIGH')">High</button>
+        <button class="sh-btn" onclick="BharatGame.toggleDiagnostics()">Diag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline bundled scripts: zero external network requests or ES module CORS errors -->
+  <script src="three.min.js"></script>
+  <script src="textures.js"></script>
+  <script src="character.js"></script>
+  <script src="world_builder.js"></script>
+  <script src="npcs.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

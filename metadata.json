@@ -1,0 +1,6 @@
+{
+  "name": "Bharat Battle Royale",
+  "description": "Original Indian-inspired 3D exploration and parkour training game with 7 districts, character customization, customizable touch controls, and UE5 companion architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,39 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Games",
+  "Description": "Bharat Battle Royale - Original Indian-inspired third-person exploration, social lobby, and parkour training game for Unreal Engine 5.9 (Windows PC & Android).",
+  "Modules": [
+    {
+      "Name": "BharatBattleRoyale",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "AdditionalDependencies": [
+        "Engine",
+        "UMG",
+        "CommonUI",
+        "EnhancedInput",
+        "AIModule"
+      ]
+    }
+  ],
+  "Plugins": [
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "CommonUI", "Enabled": true },
+    { "Name": "PCG", "Enabled": true },
+    { "Name": "Water", "Enabled": true },
+    { "Name": "MetaSound", "Enabled": true },
+    { "Name": "Niagara", "Enabled": true },
+    { "Name": "OnlineSubsystem", "Enabled": true },
+    { "Name": "OnlineSubsystemUtils", "Enabled": true },
+    { "Name": "OnlineSubsystemEOS", "Enabled": true },
+    { "Name": "PythonScriptPlugin", "Enabled": true },
+    { "Name": "EditorScriptingUtilities", "Enabled": true },
+    { "Name": "FunctionalTestingEditor", "Enabled": true },
+    { "Name": "AutomationUtils", "Enabled": true }
+  ],
+  "TargetPlatforms": [
+    "Windows",
+    "Android"
+  ]
+}
