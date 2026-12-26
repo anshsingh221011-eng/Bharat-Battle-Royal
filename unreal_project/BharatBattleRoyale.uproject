@@ -27,10 +27,11 @@
     { "Name": "OnlineSubsystem", "Enabled": true },
     { "Name": "OnlineSubsystemUtils", "Enabled": true },
     { "Name": "OnlineSubsystemEOS", "Enabled": true },
-    { "Name": "PythonScriptPlugin", "Enabled": true },
-    { "Name": "EditorScriptingUtilities", "Enabled": true },
-    { "Name": "FunctionalTestingEditor", "Enabled": true },
-    { "Name": "AutomationUtils", "Enabled": true }
+    { "Name": "SocketSubsystemEOS", "Enabled": true },
+    { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+    { "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+    { "Name": "FunctionalTestingEditor", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+    { "Name": "AutomationUtils", "Enabled": true, "TargetAllowList": [ "Editor" ] }
   ],
   "TargetPlatforms": [
     "Windows",

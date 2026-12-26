@@ -3,6 +3,7 @@
 #include "BharatBattleRoyale.h"
 #include "BharatCharacter.h"
 #include "Components/BoxComponent.h"
+#include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DataTable.h"
 #include "Engine/GameInstance.h"

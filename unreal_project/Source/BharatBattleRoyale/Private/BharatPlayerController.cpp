@@ -5,6 +5,7 @@
 #include "BharatSaveGame.h"
 #include "BharatUIRootWidget.h"
 #include "Blueprint/UserWidget.h"
+#include "Engine/LocalPlayer.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 

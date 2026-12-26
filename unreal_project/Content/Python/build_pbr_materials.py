@@ -29,6 +29,14 @@ DISTRICT_INSTANCES = {
 }
 
 
+def _assign_default_texture(expr, asset_path):
+    tex = unreal.EditorAssetLibrary.load_asset(asset_path)
+    if tex:
+        expr.set_editor_property("texture", tex)
+    else:
+        unreal.log_warning(f"[Bharat] Default texture not found for sampler binding: {asset_path}")
+
+
 def create_architecture_master(report):
     path = f"{MASTER_DIR}/M_Bharat_Architecture_Master"
     eal = unreal.EditorAssetLibrary
@@ -47,14 +55,17 @@ def create_architecture_master(report):
     tex_base = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -980, -340)
     tex_base.set_editor_property("parameter_name", "BaseColorMap")
     tex_base.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+    _assign_default_texture(tex_base, "/Engine/EngineResources/DefaultTexture.DefaultTexture")
 
     tex_normal = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -980, 260)
     tex_normal.set_editor_property("parameter_name", "NormalMap")
     tex_normal.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    _assign_default_texture(tex_normal, "/Engine/EngineMaterials/DefaultNormal.DefaultNormal")
 
     tex_orm = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -980, -40)
     tex_orm.set_editor_property("parameter_name", "ORMMap")
     tex_orm.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+    _assign_default_texture(tex_orm, "/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture")
 
     use_tex = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -680, -440)
     use_tex.set_editor_property("parameter_name", "UseTextureMaps")
@@ -164,6 +175,7 @@ def create_river_water_master(report):
     flow_norm = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -560, 260)
     flow_norm.set_editor_property("parameter_name", "WaterNormalMap")
     flow_norm.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    _assign_default_texture(flow_norm, "/Engine/EngineMaterials/DefaultNormal.DefaultNormal")
     mel.connect_material_expressions(panner, "", flow_norm, "UVs")
 
     rough = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -320, 40)
@@ -234,6 +246,7 @@ def create_foliage_master(report):
 
     leaf_tex = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -520, -120)
     leaf_tex.set_editor_property("parameter_name", "FoliageAtlas")
+    _assign_default_texture(leaf_tex, "/Engine/EngineResources/DefaultTexture.DefaultTexture")
     rough = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -420, 120)
     rough.set_editor_property("parameter_name", "Roughness")
     rough.set_editor_property("default_value", 0.68)

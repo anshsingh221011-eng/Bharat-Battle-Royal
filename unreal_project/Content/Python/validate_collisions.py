@@ -85,8 +85,11 @@ def _validate_in_editor(errors, warnings):
             if not a:
                 continue
             if bldg_cls and a.get_class().is_child_of(bldg_cls):
-                issues = unreal.Array(str)
-                ok = a.validate_building_collision(issues)
+                res = a.validate_building_collision()
+                if isinstance(res, tuple) and len(res) >= 2:
+                    ok, issues = res[0], res[1]
+                else:
+                    ok, issues = bool(res), []
                 if not ok:
                     for iss in issues:
                         errors.append(f"{mp} building collision: {iss}")
