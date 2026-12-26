@@ -1,6 +1,7 @@
 #include "BharatAircraft.h"
 #include "BharatBattleRoyale.h"
 #include "BharatCharacter.h"
+#include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Net/UnrealNetwork.h"
 

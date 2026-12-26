@@ -39,15 +39,33 @@ def _validate_configs(errors, warnings):
         uproj = json.load(f)
     if uproj.get("EngineAssociation") != "5.9":
         errors.append(f"Expected EngineAssociation=5.9, found {uproj.get('EngineAssociation')}")
-    plugins = {p.get("Name") for p in uproj.get("Plugins", []) if p.get("Enabled")}
-    for needed in ["EnhancedInput", "CommonUI", "OnlineSubsystemEOS", "PythonScriptPlugin"]:
+    plugins_list = uproj.get("Plugins", [])
+    plugins = {p.get("Name") for p in plugins_list if p.get("Enabled")}
+    for needed in ["EnhancedInput", "CommonUI", "OnlineSubsystemEOS", "SocketSubsystemEOS", "PythonScriptPlugin"]:
         if needed not in plugins:
             errors.append(f"Required plugin not enabled in .uproject: {needed}")
+
+    editor_only_plugins = {"PythonScriptPlugin", "EditorScriptingUtilities", "FunctionalTestingEditor", "AutomationUtils"}
+    for p in plugins_list:
+        pname = p.get("Name", "")
+        if pname in editor_only_plugins and p.get("Enabled"):
+            allow_list = p.get("TargetAllowList", [])
+            if "Editor" not in allow_list:
+                errors.append(f"Editor-only plugin '{pname}' missing TargetAllowList=['Editor'] in .uproject")
 
     eng_ini = os.path.join(CONFIG_DIR, "DefaultEngine.ini")
     with open(eng_ini, "r", encoding="utf-8") as f:
         eng_text = f.read()
-    for token in ["DefaultPlatformService=EOS", "NetDriverEOS", "MaxPlayers=50", "r.Mobile.ShadingPath=0"]:
+    for token in [
+        "DefaultPlatformService=EOS",
+        "[/Script/Engine.Engine]",
+        "!NetDriverDefinitions=ClearArray",
+        "/Script/SocketSubsystemEOS.NetDriverEOS",
+        "/Script/OnlineSubsystemUtils.IpNetDriver",
+        "[/Script/SocketSubsystemEOS.NetDriverEOS]",
+        "MaxPlayers=50",
+        "r.Mobile.ShadingPath=0",
+    ]:
         if token not in eng_text:
             errors.append(f"DefaultEngine.ini missing required entry: {token}")
 
@@ -65,15 +83,26 @@ def _validate_configs(errors, warnings):
         if col_token not in eng_text:
             errors.append(f"DefaultEngine.ini missing collision config token: {col_token}")
 
-    # Verify dedicated server disables EOS P2P sockets
+    # Verify dedicated server disables EOS P2P sockets under canonical section
     win_srv_ini = os.path.join(CONFIG_DIR, "WindowsServerEngine.ini")
     if not os.path.exists(win_srv_ini):
         errors.append("Missing Config/WindowsServerEngine.ini")
     else:
         with open(win_srv_ini, "r", encoding="utf-8") as f:
             srv_text = f.read()
+        if "[/Script/SocketSubsystemEOS.NetDriverEOS]" not in srv_text:
+            errors.append("WindowsServerEngine.ini missing canonical [/Script/SocketSubsystemEOS.NetDriverEOS] section")
         if "bIsUsingP2PSockets=false" not in srv_text:
             errors.append("WindowsServerEngine.ini must set bIsUsingP2PSockets=false for dedicated server networking")
+
+    # Verify Target.cs and Build.cs files exist
+    for rel_build in [
+        os.path.join("Source", "BharatBattleRoyale.Target.cs"),
+        os.path.join("Source", "BharatBattleRoyaleEditor.Target.cs"),
+        os.path.join("Source", "BharatBattleRoyale", "BharatBattleRoyale.Build.cs"),
+    ]:
+        if not os.path.exists(os.path.join(ROOT, rel_build)):
+            errors.append(f"Missing build descriptor: {rel_build}")
 
     # Verify AIModule dependency matches .uproject
     build_cs = os.path.join(ROOT, "Source", "BharatBattleRoyale", "BharatBattleRoyale.Build.cs")
@@ -82,6 +111,28 @@ def _validate_configs(errors, warnings):
             bcs_text = f.read()
         if '"AIModule"' not in bcs_text:
             errors.append("BharatBattleRoyale.Build.cs missing \"AIModule\" in PublicDependencyModuleNames")
+
+    # Verify explicit IWYU headers required under IncludeOrderVersion.Latest
+    iwyu_checks = [
+        ("Private/BharatSettingsSubsystem.cpp", '#include "Engine/Engine.h"'),
+        ("Private/BharatPlayerController.cpp", '#include "Engine/LocalPlayer.h"'),
+        ("Public/BharatCharacter.h", '#include "Engine/NetSerialization.h"'),
+    ]
+    for rel_cpp, req_inc in iwyu_checks:
+        p = os.path.join(ROOT, "Source", "BharatBattleRoyale", rel_cpp)
+        if not os.path.exists(p):
+            errors.append(f"Missing source file: {rel_cpp}")
+        else:
+            with open(p, "r", encoding="utf-8") as f:
+                if req_inc not in f.read():
+                    errors.append(f"{rel_cpp} missing required IWYU include: {req_inc}")
+
+    # Verify deprecated UAnimInstance::CalculateDirection is not called
+    anim_cpp = os.path.join(ROOT, "Source", "BharatBattleRoyale", "Private", "BharatAnimInstance.cpp")
+    if os.path.exists(anim_cpp):
+        with open(anim_cpp, "r", encoding="utf-8") as f:
+            if "CalculateDirection(" in f.read():
+                errors.append("BharatAnimInstance.cpp still calls deprecated CalculateDirection(")
 
     # Verify EBharatScreenId enum count matches BharatAutomationTests.cpp
     types_h = os.path.join(ROOT, "Source", "BharatBattleRoyale", "Public", "BharatTypes.h")

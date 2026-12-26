@@ -25,7 +25,7 @@ Ensure you have checked out or extracted the project folder onto your local Wind
 2. Select **"Generate Visual Studio project files"**.
 3. *Alternative (Command Prompt):*
    ```cmd
-   "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\DotNET\UnbuildTool\UnrealBuildTool.exe" -projectfiles -project="C:\PathTo\unreal_project\BharatBattleRoyale.uproject" -game -rocket -progress
+   "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.exe" -projectfiles -project="C:\PathTo\unreal_project\BharatBattleRoyale.uproject" -game -rocket -progress
    ```
 
 ### Step 3: Compile C++ Source Code

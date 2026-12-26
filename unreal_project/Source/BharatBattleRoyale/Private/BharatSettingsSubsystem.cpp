@@ -2,6 +2,7 @@
 #include "BharatAudioSubsystem.h"
 #include "BharatBattleRoyale.h"
 #include "BharatSaveGame.h"
+#include "Engine/Engine.h"
 #include "GameFramework/GameUserSettings.h"
 #include "HAL/PlatformMemory.h"
 

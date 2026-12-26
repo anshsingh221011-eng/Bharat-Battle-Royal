@@ -20,7 +20,18 @@ void UBharatAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
     const FVector Vel = OwnerCharacter->GetVelocity();
     GroundSpeed = Vel.Size2D();
     VerticalSpeed = Vel.Z;
-    DirectionAngle = CalculateDirection(Vel, OwnerCharacter->GetActorRotation());
+    if (GroundSpeed > 1.f)
+    {
+        const FRotator ActorRot = OwnerCharacter->GetActorRotation();
+        const FVector Fwd = ActorRot.Vector();
+        const FVector Right = FRotationMatrix(ActorRot).GetUnitAxis(EAxis::Y);
+        const FVector Vel2D = FVector(Vel.X, Vel.Y, 0.f).GetSafeNormal();
+        DirectionAngle = FMath::RadiansToDegrees(FMath::Atan2(FVector::DotProduct(Vel2D, Right), FVector::DotProduct(Vel2D, Fwd)));
+    }
+    else
+    {
+        DirectionAngle = 0.f;
+    }
 
     if (const UCharacterMovementComponent* CMC = OwnerCharacter->GetCharacterMovement())
     {

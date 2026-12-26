@@ -4,6 +4,7 @@
 #include "BharatSaveGame.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 
 ABharatTrainingCheckpoint::ABharatTrainingCheckpoint()

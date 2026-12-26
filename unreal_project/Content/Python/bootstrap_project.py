@@ -155,10 +155,14 @@ def create_enhanced_inputs(report):
             report["errors"].append(f"Missing action for key binding: {action_name} -> {key_name}")
             continue
         mapping = imc.map_key(act, _make_key(key_name))
-        if swizzle:
-            mapping.modifiers.append(unreal.InputModifierSwizzleAxis())
-        if negate:
-            mapping.modifiers.append(unreal.InputModifierNegate())
+        if swizzle or negate:
+            # UE5 Python returns a copied TArray for struct array properties; write back explicitly.
+            mods = list(mapping.get_editor_property("modifiers"))
+            if swizzle:
+                mods.append(unreal.InputModifierSwizzleAxis())
+            if negate:
+                mods.append(unreal.InputModifierNegate())
+            mapping.set_editor_property("modifiers", mods)
 
     if eal.save_loaded_asset(imc):
         report["created"].append("InputMappingContext:IMC_BharatDefault")

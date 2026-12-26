@@ -7,6 +7,7 @@
 #include "BharatSessionSubsystem.h"
 #include "BharatSettingsSubsystem.h"
 #include "BharatTrainingCourse.h"
+#include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 
 void UBharatUIRootWidget::SetActiveScreen(EBharatScreenId NewScreen, bool bPushToStack)
